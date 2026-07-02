@@ -46,7 +46,8 @@ lsusb [options]
 
 | Option | Description |
 |--------|-------------|
-| `-v`, `--verbose` | Show detailed device information |
+| `-v`, `--version` | Show version information |
+| `-V`, `--verbose` | Show detailed device information |
 | `-t`, `--tree` | Show USB topology tree |
 | `-s bus:dev` | Show only devices on the specified bus and/or device |
 | `-d vendor:product` | Show only devices with the specified vendor and/or product ID |
@@ -58,8 +59,11 @@ lsusb [options]
 # Default listing
 lsusb
 
-# Verbose output
+# Show version
 lsusb -v
+
+# Verbose output
+lsusb -V
 
 # USB topology tree
 lsusb -t

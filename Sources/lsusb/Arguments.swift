@@ -2,6 +2,7 @@ import Foundation
 
 /// Parsed command-line arguments.
 struct Arguments {
+    var version = false
     var verbose = false
     var tree = false
     var busFilter: Int?
@@ -30,7 +31,11 @@ enum ArgumentParser {
             let arg = args[index]
 
             switch arg {
-            case "-v", "--verbose":
+            case "-v", "--version":
+                arguments.version = true
+                index += 1
+
+            case "-V", "--verbose":
                 arguments.verbose = true
                 index += 1
 

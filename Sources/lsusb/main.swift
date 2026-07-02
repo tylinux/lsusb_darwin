@@ -1,11 +1,14 @@
 import Foundation
 import IOKit
 
+let lsusbVersion = "1.0.0"
+
 let helpText = """
 Usage: lsusb [options]
 
 Options:
-  -v, --verbose    Show verbose device information
+  -v, --version    Show version information
+  -V, --verbose    Show verbose device information
   -t, --tree       Show USB topology tree
   -s bus:dev       Show only devices on the specified bus and/or device
   -d vendor:product
@@ -15,6 +18,7 @@ Options:
 Examples:
   lsusb
   lsusb -v
+  lsusb -V
   lsusb -t
   lsusb -d 045e:0040
   lsusb -s 001:002
@@ -30,6 +34,11 @@ func main() {
         }
 
         let arguments = try ArgumentParser.parse(args)
+
+        if arguments.version {
+            print("lsusb \(lsusbVersion)")
+            return
+        }
         var devices = try USBEnumerator.enumerateDevices()
 
         // Apply filters.
