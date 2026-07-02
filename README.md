@@ -32,6 +32,20 @@ swift build -c release
 
 ## Install
 
+### Using Make
+
+```bash
+make install
+```
+
+Install to a custom prefix:
+
+```bash
+make install PREFIX=$HOME/.local
+```
+
+### Manual
+
 ```bash
 cp .build/release/lsusb /usr/local/bin/
 ```
